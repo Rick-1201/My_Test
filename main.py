@@ -4,7 +4,6 @@ import pygame
 from settings import Settings
 from ship import Ship
 
-
 class AlienInvation:
     def __init__(self):
         pygame.init()
@@ -16,13 +15,21 @@ class AlienInvation:
         self.ship = Ship(self)
         self.bg_color = self.settings.bg_color
 
+    @staticmethod
+    def _check_events():
+        """Обрабатывает нажатия клавиш и события мыши."""
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                sys.exit()
+    def _update_screen(self):
+        """Обновляет изображение экрана и отображает новый экран"""
+        self.screen.fill(self.bg_color)
+        self.ship.blitme()
+
     def run_game(self):
         while True:
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    sys.exit()
-            self.screen.fill(self.bg_color)
-            self.ship.blitme()
+            self._check_events()
+            self._update_screen()
             pygame.display.flip()
             self.clock.tick(60)
 
