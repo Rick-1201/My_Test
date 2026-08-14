@@ -54,6 +54,7 @@ class AlienInvation:
             pygame.display.flip()
             self.clock.tick(60)
 
+# Главная
 if __name__ == "__main__":
     alien = AlienInvation()
     alien.run_game()
