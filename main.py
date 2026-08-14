@@ -4,6 +4,7 @@ import pygame
 from settings import Settings
 from ship import Ship
 
+#Класс
 class AlienInvation:
     def __init__(self):
         pygame.init()
